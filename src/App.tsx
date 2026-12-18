@@ -1,13 +1,10 @@
-import { iconHandlers } from './iconFx';
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react';
-import { Linkedin } from './BrandIcons';
-import { ContactModal } from './Modals';
-import { heroPanels, projectById, projects, profile, tex } from './content';
+import { ArrowUp, Menu, X } from 'lucide-react';
+import { heroPanels, projectById, projects, tex } from './content';
 import { Link, navigate, usePath } from './router';
 import { reducedMotion } from './reveal';
 import { scene } from './store';
@@ -40,7 +37,6 @@ export default function App() {
   const route = parseRoute(path);
   const routeKey = route.page === 'project' ? route.id : 'home';
 
-  const [contact, setContact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
@@ -52,8 +48,6 @@ export default function App() {
 
   const onReady = useCallback(() => { performance.mark('boot:scene'); setSceneReady(true); }, []);
   const onFail = useCallback(() => setSceneReady(true), []);
-  const openContact = useCallback(() => setContact(true), []);
-  const closeContact = useCallback(() => setContact(false), []);
 
   // Boot: fonts + every device screen decoded + 3D compiled, then reveal everything together.
   useEffect(() => {
@@ -86,10 +80,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const locked = contact || menuOpen || !booted;
+    const locked = menuOpen || !booted;
     if (locked) lenis.current?.stop(); else lenis.current?.start();
     document.documentElement.classList.toggle('is-locked', locked);
-  }, [contact, menuOpen, booted]);
+  }, [menuOpen, booted]);
 
   // On navigation: jump to the top (or to a #section on the home page).
   useEffect(() => {
@@ -138,7 +132,7 @@ export default function App() {
     <div className="world" aria-hidden="true">
       <SceneBoundary onFail={onFail}>
         <Suspense fallback={null}>
-          <World route={route} onReady={onReady} paused={contact} motion={!reducedMotion} />
+          <World route={route} onReady={onReady} paused={false} motion={!reducedMotion} />
         </Suspense>
       </SceneBoundary>
     </div>
@@ -148,36 +142,21 @@ export default function App() {
       <Link className="logo" to="/" aria-label="OHM Sols, home"><span className="logo-dot" />OHM Sols</Link>
       <nav className="nav" aria-label="Main">{nav.map(([h, l]) => <a key={h} href={'/' + h} onClick={goSection(h)}>{l}</a>)}</nav>
       <div className="header-right">
-        <button className="btn btn-dark btn-small header-cta" onClick={openContact}>Start a project</button>
         <button className="menu-btn" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
       </div>
     </header>
     <div className={`mobile-menu ${menuOpen ? 'open' : ''}`} aria-hidden={!menuOpen}>
       {nav.map(([h, l], i) => <a key={h} href={'/' + h} tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: `${0.05 * i + 0.1}s` }} onClick={goSection(h)}>{l}</a>)}
-      <button className="btn btn-dark" tabIndex={menuOpen ? 0 : -1} onClick={() => { setMenuOpen(false); openContact(); }}>Start a project</button>
     </div>
 
     <main id="main" key={routeKey}>
       {route.page === 'project'
         ? <ProjectPage id={route.id} nextId={route.next} booted={booted} />
-        : <Home booted={booted} onContact={openContact} />}
+        : <Home booted={booted} />}
     </main>
 
     <footer className="footer">
       <div className="footer-inner">
-        <section className="footer-cta" aria-labelledby="footer-title">
-          <div className="footer-cta-copy">
-            <p className="eyebrow">Have a project in mind?</p>
-            <h2 id="footer-title" className="footer-title">Ready when you are.</h2>
-            <p className="footer-lead">A new store, a custom system, or a task you'd like to stop doing by hand. Send a message or put a short brief together.</p>
-            <div className="footer-actions">
-              <button className="btn btn-dark" onClick={openContact}>Start a project <ArrowUpRight size={17} /></button>
-              <a className="btn btn-line" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} />Message me on LinkedIn</a>
-            </div>
-          </div>
-          <div className="icon-slot icon-slot-footer" data-icon="footer" {...iconHandlers('footer')} aria-hidden="true" />
-        </section>
-
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="logo" to="/"><span className="logo-dot" />OHM Sols</Link>
@@ -201,6 +180,5 @@ export default function App() {
       </div>
     </footer>
 
-    {contact && <ContactModal onClose={closeContact} />}
   </div>;
 }

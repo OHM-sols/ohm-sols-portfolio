@@ -1,9 +1,8 @@
 import { iconHandlers } from '../iconFx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Github, Linkedin } from '../BrandIcons';
 import GitHubActivity from '../GitHubActivity';
-import { categoryLabels, heroPanels, process, profile, projectById, projects, services } from '../content';
+import { categoryLabels, heroPanels, process, projectById, projects, services } from '../content';
 import type { Category, Project } from '../content';
 import { Link } from '../router';
 import { useReveals } from '../reveal';
@@ -67,7 +66,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   </Link>;
 }
 
-export default function Home({ booted, onContact }: { booted: boolean; onContact: () => void }) {
+export default function Home({ booted }: { booted: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<Category>('all');
   useReveals(root, booted, 'home');
@@ -84,7 +83,6 @@ export default function Home({ booted, onContact }: { booted: boolean; onContact
         <h1 id="hero-title" data-intro-split>I build stores, websites and the automation behind them.</h1>
         <div className="hero-actions" data-intro>
           <a className="btn btn-dark" href="/#work" onClick={e => { e.preventDefault(); document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }); }}>See the work</a>
-          <button className="btn btn-line" onClick={onContact}>Start a project</button>
         </div>
       </div>
       <HeroBar />
@@ -158,8 +156,6 @@ export default function Home({ booted, onContact }: { booted: boolean; onContact
         <p>My work ranges from Shopify store management to membership access, publishing tools and custom web applications. I currently manage the two TCG Plug stores. Alongside store work, I build with the MERN stack and connect AI agents to real publishing and content workflows.</p>
         <div className="chips">{['Shopify', 'React', 'Node.js', 'Express', 'MongoDB', 'TypeScript', 'Git', 'AI agents'].map(s => <span className="chip" key={s}>{s}</span>)}</div>
         <div className="links">
-          <a className="link" href={profile.github} target="_blank" rel="noreferrer"><Github size={15} />GitHub</a>
-          <a className="link" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} />LinkedIn</a>
           <a className="link" href="/cv/index.html" target="_blank" rel="noreferrer">CV <ArrowUpRight size={14} /></a>
         </div>
       </div>

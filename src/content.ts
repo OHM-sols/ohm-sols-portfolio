@@ -2,9 +2,6 @@ export type Category = 'all' | 'commerce' | 'development' | 'automation';
 
 export const profile = {
   name: 'OHM Sols',
-  github: 'https://github.com/Abdullah-Fida',
-  linkedin: 'https://www.linkedin.com/in/abdullah-fida-88423b322',
-  email: '',
   role: 'Shopify and full-stack developer',
 };
 

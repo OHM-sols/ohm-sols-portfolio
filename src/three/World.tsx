@@ -411,7 +411,6 @@ export default function World({ route, onReady, paused, motion }: { route: Route
         <DecorIcon id="case" kind="spark" drift={0.15} />
       </>}
 
-      <IconSlot id="footer" kind="plane" />
       {/* Own boundary: a route's images loading never blanks the rest of the 3D layer. */}
       <Warmup />
       <Suspense fallback={null}><Ready urls={first} warm={route.page === 'project' ? projectById(route.id)! : projects[0]} onReady={onReady} /></Suspense>
